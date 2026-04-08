@@ -2,7 +2,6 @@ import React from 'react';
 import { BookOpen, Scissors, Triangle, Lightbulb, Ruler, CheckCircle2 } from 'lucide-react';
 
 export interface StepData {
-  id: number;
   title: string;
   icon: React.ReactNode;
   desc: string;
@@ -12,51 +11,45 @@ export interface StepData {
 
 export const steps: StepData[] = [
   {
-    id: 0,
     title: "第一步：题目分析与模型识别",
     icon: <BookOpen className="w-5 h-5" />,
-    desc: "识别菱形中的半角模型",
-    detail: "已知菱形 ABCD 边长为 5，且 ∠ABC = 2∠EBF。\n这是一种经典的“半角模型”，通常通过构造对称图形来转化条件。",
-    tts: "同学们好，今天我们来看这道经典的菱形半角模型题。题目已知菱形边长为5，且角ABC等于2倍的角EBF。遇到这种半角条件，我们通常会想到构造对称图形来解决。"
+    desc: "在菱形中锁定经典的‘半角模型’",
+    detail: "已知菱形 ABCD 边长为 5，顶角 ∠ABC = 2∠EBF。\n这是一种非常典型的“半角模型”。面对这种‘倍角/半角’关系，我们的核心战术是利用对称翻折，将分散的角聚集到一起进行转化。",
+    tts: "同学们好！今天我们来攻克菱形里的一个王牌模型——‘半角模型’。题目告诉我们，底角角ABC是角EBF的两倍。听到‘两倍’或者‘一半’，咱们的辅助线灵感就要动起来了：翻折、对称，把这些碎掉的角度拼在一起，就是咱们通关的关键！"
   },
   {
-    id: 1,
-    title: "第二步：构造对称图形",
+    title: "第二步：构造对称，实现‘翻转’",
     icon: <Scissors className="w-5 h-5" />,
     desc: "作点 A 关于 BE 的对称点 P",
-    detail: "在 AD 上截取 EP = AE，连接 BP。\n因为 BE ⊥ AD，所以 △ABE ≌ △PBE (SAS)。\n得出：BP = AB = 5，∠ABE = ∠PBE。",
-    tts: "我们在边AD上截取EP等于AE，连接BP。因为BE垂直于AD，所以三角形ABE和三角形PBE全等。这样我们就把角ABE翻折了过来，得到BP等于5。"
+    detail: "在 AD 上截取 EP = AE，连接 BP。\n因为 BE ⊥ AD（已知结论），通过轴对称性质：\n△ABE ≌ △PBE。\n这一步的关键是把边 AB 翻折到了圆内的 BP 位置，且 BP = AB = 5。",
+    tts: "咱们先来实操：在边AD上找一点P，让EP等于AE。因为BE垂直于AD，所以三角形ABE和PBE就是关于BE对称的全等三角形。看，咱们成功地把边AB转到了BP的位置，现在BP也等于5啦！这就是对称的魅力。"
   },
   {
-    id: 2,
-    title: "第三步：证明第二对全等",
+    title: "第三步：连锁反应，二次全等",
     icon: <Triangle className="w-5 h-5" />,
     desc: "证明 △PBF ≌ △CBF",
-    detail: "由半角条件 ∠ABC = 2∠EBF 推导：\n∠PBF = ∠EBF - ∠PBE = ∠EBF - ∠ABE = ∠CBF。\n又 BP = BC = 5，BF 公共，\n∴ △PBF ≌ △CBF (SAS)，得出 PF = CF。",
-    tts: "根据刚才的全等，我们利用半角条件可以推导出角PBF等于角CBF。又因为BP等于BC等于5，BF是公共边，所以三角形PBF和三角形CBF也全等，从而得到PF等于CF。"
+    detail: "利用半角条件 ∠ABC = 2∠EBF 推理：\n∠PBF = ∠EBF - ∠PBE = ∠EBF - ∠ABE = ∠CBF。\n加上 BP = BC = 5，BF 是公共边，\n∴ △PBF ≌ △CBF (SAS)，得出结论：PF = CF。",
+    tts: "神奇的连锁反应来了！根据刚才的角度翻折和题目给的半角条件，咱们可以推导出角PBF正好等于角CBF。再加上BP等于BC都等于5，BF又是公共边。瞧，第二对全等三角形——PBF和CBF也诞生了！所以，PF和CF这两条线段也是一样长的。"
   },
   {
-    id: 3,
-    title: "第四步：发现隐藏的等腰三角形",
+    title: "第四步：平行线中的‘隐身’等腰",
     icon: <Lightbulb className="w-5 h-5" />,
-    desc: "利用平行线推导等腰 △PBG",
-    detail: "因为 AD ∥ BC，内错角 ∠G = ∠CBF。\n又 ∠PBF = ∠CBF，所以 ∠PBG = ∠G。\n∴ △PBG 是等腰三角形，PG = PB = 5。",
-    tts: "接下来是解题的关键。因为AD平行于BC，内错角相等，所以角G等于角CBF。替换一下，角G就等于角PBG。这就意味着三角形PBG是一个等腰三角形，PG等于PB等于5。"
+    desc: "利用平行线性质推导等腰 △PBG",
+    detail: "因为菱形对边 AD ∥ BC，内错角 ∠G = ∠CBF。\n又由全等知 ∠PBF = ∠CBF，所以 ∠PBG = ∠G。\n由此判定：△PBG 是等腰三角形，PG = PB = 5。\n这一步完成了由于位移产生的长度转化。",
+    tts: "接下来是解题的转折点。利用菱形对边平行的性质，内错角角G等于角CBF。再结合刚才的全等结论，咱们惊讶地发现：角G竟然等于角PBG！这说明三角形PBG是个藏得很深的等腰三角形，PG长直接等于刚才转过来的PB，也就是5！"
   },
   {
-    id: 4,
-    title: "第五步：计算线段长度",
+    title: "第五步：勾股定理，数值突破",
     icon: <Ruler className="w-5 h-5" />,
-    desc: "利用勾股定理求 BG",
-    detail: "已知 AG = 11, PG = 5 ⇒ AP = 6。\n因为 BE 垂直平分 AP，所以 AE = 3。\n在 Rt△BEG 中，EG = 11 - 3 = 8，BE = 4。\n根据勾股定理：BG = √(4² + 8²) = 4√5。",
-    tts: "既然PG等于5，而总长AG是11，那么AP就是6。由于E是中点，AE就是3。在直角三角形BEG中，EG是8，BE是4，利用勾股定理，我们可以轻松算出BG等于4倍根号5。"
+    desc: "利用已知长度 AG 开启计算之旅",
+    detail: "已知 AG = 11, PG = 5 ⇒ 算出 AP = 6。\n因为 E 是 A, P 的中点，所以 AE = 3。\n在直角三角形 △BEG 中，EG = 8，BE = 4。\n根据勾股定理：斜边 BG = √(4² + 8²) = 4√5。",
+    tts: "万事俱备，开始收网计算！全长AG是11，咱们刚算出PG是5，那剩下的AP就是6。由于对称性，E就是中点，所以AE长是3。在直角三角形BEG里，直角边是4和8，勾股定理一算，底边BG的长就是4倍根号5。最后一块拼图即将拼好！"
   },
   {
-    id: 5,
-    title: "第六步：相似三角形求解",
+    title: "第六步：相似三角形，完美收官",
     icon: <CheckCircle2 className="w-5 h-5" />,
-    desc: "利用相似求最终答案 FG",
-    detail: "因为 AD ∥ BC，所以 △DFG ∽ △CFB。\n对应边成比例：FG / FB = DG / BC = 6 / 5。\n即 FG = (6/11) × BG。\n最终 FG = (6/11) × 4√5 = 24√5 / 11。",
-    tts: "最后，利用平行线带来的相似三角形DFG和CFB，对应边成比例。FG比上FB等于6比5。所以FG等于11分之6的BG，最终答案就是11分之24倍根号5。你学会了吗？"
+    desc: "相似比确定最终答案 FG",
+    detail: "由于 AD ∥ BC，可得 △DFG ∽ △CFB。\n根据相似比：FG / FB = DG / BC = 6 / 5。\n利用分比关系得出 FG = 6/11 × BG。\n最终 FG = 6/11 × 4√5 = 24√5 / 11。",
+    tts: "最后登场的是相似三角形。因为平行，三角形DFG和CFB相似，对应边成比例就是6比5。把BG这条总长按照比例一分，FG的长度就出来了：11分之24倍根号5！看，通过翻折构造全等，再到等腰转化，最后相似收尾。这套组合拳，同学们学会了吗？Tina老师为你点赞！"
   }
 ];
