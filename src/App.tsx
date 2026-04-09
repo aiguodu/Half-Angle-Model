@@ -1,6 +1,6 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronRight, ChevronLeft, RotateCcw, Play, Pause, Loader } from 'lucide-react';
+import { ChevronRight, ChevronLeft, RotateCcw, Play, Pause, Loader , Home } from 'lucide-react';
 import { steps } from './data/steps';
 import { GeometrySVG } from './components/GeometrySVG';
 import { generateAndPlayTts, stopCurrentTts } from './ttsService';
@@ -15,6 +15,7 @@ type TtsState = 'idle' | 'loading' | 'playing' | 'paused' | 'error';
 // ---------------------------------------------------------------------------
 export default function App() {
   const [currentStep, setCurrentStep] = useState(0);
+  const [showQuestion, setShowQuestion] = useState(false);
 
   // TTS state
   const [ttsState, setTtsState] = useState<TtsState>('idle');
@@ -110,12 +111,23 @@ export default function App() {
         {/* Header */}
         <header className="bg-white h-16 px-6 border-b border-slate-200 flex justify-between items-center shrink-0">
           <div className="flex items-center gap-3">
+            <a href="/" className="text-slate-400 hover:text-blue-600 transition-colors p-1" title="返回主页"><Home className="w-5 h-5" /></a>
             <span className="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs font-bold uppercase tracking-wide">
               几何模型
             </span>
-            <h1 className="text-lg font-bold text-slate-800">
+            <div className="relative cursor-help" onMouseEnter={() => setShowQuestion(true)} onMouseLeave={() => setShowQuestion(false)}>
+              <h1 className="text-lg font-bold text-slate-800">
               菱形半角模型综合应：翻折与相似
             </h1>
+              <AnimatePresence>
+                {showQuestion && (
+                  <motion.div initial={{ opacity: 0, y: 10, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.95 }} className="absolute z-50 top-full left-0 mt-2 p-2 bg-white rounded-xl shadow-2xl border border-slate-200 w-[400px]">
+                    <div className="text-xs text-slate-400 mb-1 px-1">题目原题预览</div>
+                    <img src="/images/9.png" alt="题目原题" className="w-full h-auto rounded-lg border border-slate-100" />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </div>
           <div className="text-sm font-medium text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
             进度 {currentStep + 1} / {steps.length}
@@ -165,7 +177,12 @@ export default function App() {
                 {/* Step title */}
                 <div className="flex items-center gap-3">
                   <div className="p-2 bg-white rounded-lg shadow-sm border border-slate-100 text-blue-500">
-                    {steps[currentStep].icon}
+                    {(() => {
+                      const Icon = steps[currentStep].icon;
+                      if (!Icon) return null;
+                      if (React.isValidElement(Icon)) return Icon;
+                      return <Icon className="w-5 h-5" />;
+                    })()}
                   </div>
                   <h2 className="text-xl font-bold text-slate-800">{steps[currentStep].title}</h2>
                 </div>
